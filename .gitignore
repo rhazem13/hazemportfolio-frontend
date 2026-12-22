@@ -51,3 +51,6 @@ Thumbs.db
 /playwright-report/
 /test-results/
 .serena/
+
+# Local test and capture tooling
+/.tools/

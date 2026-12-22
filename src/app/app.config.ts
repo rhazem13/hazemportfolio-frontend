@@ -1,6 +1,4 @@
 import { ApplicationConfig } from '@angular/core';
-import { ThemeService } from './services/theme.service';
+import { provideClientHydration } from '@angular/platform-browser';
 
-export const appConfig: ApplicationConfig = {
-  providers: [ThemeService],
-};
+export const appConfig: ApplicationConfig = { providers: [provideClientHydration()] };

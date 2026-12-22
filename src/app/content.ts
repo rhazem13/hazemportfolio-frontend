@@ -1,0 +1,150 @@
+/** Every fact on the page. Keep claims in line with the CV and the public repositories. */
+export const EMAIL = 'h.ragab.dev@gmail.com';
+export const CV = 'assets/Hazem_Ragab_Resume.pdf';
+export const LINKS = [
+  { name: 'GitHub', url: 'https://github.com/rhazem13' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/hazem-ragab-mohammed/' },
+  { name: 'LeetCode', url: 'https://leetcode.com/u/rhazem13/' },
+];
+
+export interface ConceptSite {
+  id: string;
+  name: string;
+  kind: string;
+  hook: string;
+  about: string;
+  /** Public address. Leave empty until the site is online: the page shows no link while it is empty. */
+  url: string;
+  clipLabel: string;
+}
+
+export const SITES: ConceptSite[] = [
+  {
+    id: 'marsa',
+    name: 'Marsa Shams',
+    kind: 'A guesthouse on the Nile, Aswan',
+    hook: 'A whole day passes while you watch.',
+    about: 'The sun crosses the river by itself, or guests drag it, and the place moves from dawn to sunset to night. A boat then sails through five illustrated stops, down to a room request that fills itself in like a paper ticket. It works in Arabic and English.',
+    url: 'https://marsa-shams.pages.dev/',
+    clipLabel: 'Silent recording of Marsa Shams: dawn turns to night, rooms open, a boat sails down the river and a booking ticket fills in.',
+  },
+  {
+    id: 'sukkarova',
+    name: 'Sukkarova',
+    kind: 'A sweet shop',
+    hook: 'Push the pile, then fill a box.',
+    about: 'The counter is a heap of 3D sweets you can plough through or toss in the air. Pick your favourites, fill a box of 4, 9 or 16, choose a ribbon and scroll to see it wrapped. It works in Arabic and English.',
+    url: 'https://sukkarova.pages.dev/',
+    clipLabel: 'Silent recording of Sukkarova: a pile of sweets is pushed around, a macaron comes apart, and a box is filled and wrapped.',
+  },
+  {
+    id: 'sadafa',
+    name: 'Sadafa',
+    kind: 'A dive house on the Red Sea',
+    hook: 'Scroll down and you are diving.',
+    about: 'The first screen sits half above and half below simulated water, with dive gear to grab and throw. Scrolling sinks you along a coral reef to about 25 metres, then come the trips, courses, a packing list and booking. It works in Arabic and English.',
+    url: 'https://sadafa.pages.dev/',
+    clipLabel: 'Silent recording of Sadafa: dive gear drops into the sea, then the view sinks down a coral reef to the sand.',
+  },
+];
+
+export const SERVICES = [
+  { title: 'Real-time voice and chat', proof: 'At Intella I build and run the services behind live calls and messages, and design how they reconnect when something drops.' },
+  { title: 'Backend systems and APIs', proof: 'At DP World I designed and built a multi-tenant finance, contracts and billing backend from scratch.' },
+  { title: 'Payments', proof: 'I automated the checks on receipts that were paid but never settled at DP World, and added PayPal to a client’s donations app.' },
+  { title: 'Internal platforms', proof: 'I took ownership of the platform that schedules truck, vessel and container movements at a DP World port.' },
+  { title: 'Speed and reliability', proof: 'I traced a production slowdown at Intella and helped cut p99 event-loop lag from about 347 ms to 10 ms.' },
+  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova and Sadafa, just below. All three are live, in Arabic and English.' },
+];
+
+export const PROJECTS = [
+  {
+    title: 'Charity Donations',
+    type: 'Client project',
+    text: 'The app tracks donations between donors and charities and gives admins a way to manage them. I built the Flask API and the React screens, and added role-based permissions, PayPal and image-based validation for uploaded documents.',
+    technologies: ['Flask', 'PostgreSQL', 'PayPal', 'React'],
+  },
+  {
+    title: 'Memory Mate',
+    type: 'Academic project',
+    text: 'The app needed nearby-friend search and quicker access to frequently requested data. I built the Flask APIs for geotagging and nearby friends, with PostGIS for the location queries and Redis for caching.',
+    technologies: ['Flask', 'PostgreSQL', 'PostGIS', 'Redis', 'REST APIs'],
+  },
+];
+
+export interface Job {
+  role: string;
+  company: string;
+  /** One thing to remember about the job. */
+  figure: { value: string; label: string };
+  period: string;
+  summary: string;
+  achievements: string[];
+  technologies: string[];
+}
+
+export const EXPERIENCE: Job[] = [
+  {
+    role: 'Backend Engineer',
+    company: 'Intella',
+    figure: { value: 'Live calls and chats', label: 'run on the services I build' },
+    period: 'Apr 2026 to Present',
+    summary: 'Build and operate Node.js and TypeScript services for real-time voice and messaging integrations across WebSockets, SIP, and external communication platforms.',
+    achievements: [
+      'Designed resilient WebSocket reconnection with grace periods, retry jitter, and consistent-hash routing to preserve call and chat sessions through transient disconnects.',
+      'Solved a multi-instance session-coordination issue by moving shared metadata and state to Redis, allowing HTTP setup and subsequent WebSocket connections to work correctly across independently routed pods.',
+      'Built automated end-to-end and load-testing tooling with Playwright and synthesized speech to simulate real calls and measure latency/audio degradation under concurrency; the tooling was adopted and extended by the testing team.',
+      'Authored an ADR defining service identity, credential boundaries, and authentication flows across client, backend, relay, and AI-service boundaries.',
+      'Diagnosed a production performance regression caused by code obfuscation and validated the fix with Prometheus/Grafana instrumentation, reducing p99 event-loop lag from ~347 ms to ~10 ms.',
+    ],
+    technologies: ['Node.js', 'TypeScript', 'WebSockets', 'SIP', 'Redis', 'Docker', 'Kubernetes', 'Prometheus', 'Grafana', 'Playwright'],
+  },
+  {
+    role: 'Software Engineer',
+    company: 'DP World',
+    figure: { value: '18,000+', label: 'test files behind the custom NuGet package I built for upload validation' },
+    period: 'Jun 2025 to Apr 2026',
+    summary: 'Built backend systems and internal platforms across finance and port operations with .NET Core, Angular, SQL Server, and background Worker Services.',
+    achievements: [
+      'Designed and built a multi-tenant finance, contracts, and billing backend from scratch, owning the database schema, APIs, and tenant isolation with EF Core global query filters.',
+      'Built a reusable NuGet file-validation package using MIME and magic-byte checks to detect spoofed uploads; validated it against 18,000+ test files and made it reusable across team projects.',
+      'Took ownership of a core port-operations platform handling truck, vessel, and container scheduling and movements; added rail and finance functionality, maintained integrations, and fixed production issues.',
+      'Automated reconciliation of paid-but-unsettled receipts with a .NET Worker Service, including payment-provider verification, retries, multi-receipt handling, and settlement synchronization across systems.',
+      'Introduced Seq for centralized logging and email alerts across multiple applications, and modernized legacy .NET/Angular systems through rebuilds, upgrades, and refactoring.',
+    ],
+    technologies: ['.NET Core', 'C#', 'EF Core', 'Angular', 'SQL Server', 'Worker Services', 'NuGet', 'Seq'],
+  },
+  {
+    role: 'Freelance Software Engineer',
+    company: 'Client projects',
+    figure: { value: 'Shops, social, delivery', label: 'the kinds of products I worked on' },
+    period: 'Mar 2023 to May 2025',
+    summary: 'Built APIs and product features for commerce, social and logistics clients, including payments and maps.',
+    achievements: [
+      'Owned projects from requirements through deployment.',
+      'Built production backends with geospatial search, caching, payments, logistics and external API integrations.',
+      'Delivered real-time, social and commerce features with SignalR, Agora, OTP sign-in, maps and OAuth.',
+    ],
+    technologies: ['Flask', '.NET Core', 'Laravel', 'React', 'Flutter', 'PostgreSQL', 'PostGIS', 'Redis', 'SignalR'],
+  },
+];
+
+export const SKILLS = [
+  { title: 'Backend', items: ['Node.js', 'TypeScript', '.NET Core', 'C#', 'Python', 'Flask', 'REST APIs', 'WebSockets'] },
+  { title: 'Data & coordination', items: ['Redis', 'PostgreSQL', 'PostGIS', 'SQL Server'] },
+  { title: 'Infrastructure & delivery', items: ['Docker', 'Kubernetes', 'Azure', 'CI/CD', 'GitHub Actions'] },
+  { title: 'Observability', items: ['Prometheus', 'Grafana'] },
+  { title: 'Engineering', items: ['Distributed systems', 'Concurrency', 'Authentication & authorization', 'Performance debugging', 'Unit testing'] },
+  { title: 'Additional product experience', items: ['Angular', 'React', 'Flutter', 'Laravel'] },
+];
+
+export const EDUCATION = [
+  { degree: 'B.Sc. in Computer Science', place: 'Suez University', year: '2023', details: 'Graduated first in class.', seal: '3.91/4.0' },
+  { degree: 'Web Development Using .NET', place: 'ITI', year: '2021', details: 'Professional development program.', seal: '' },
+];
+
+/** Choices in the brief. Wider than SERVICES on purpose: those are proven above, these are what someone may ask for. */
+export const NEEDS = [
+  'Web app', 'Mobile app', 'Interactive website', 'Online shop', 'Backend and APIs', 'Real-time voice or chat', 'Payments',
+  'Dashboard or admin panel', 'Booking or scheduling', 'AI features', 'Integrations and automation', 'Fix or speed up what I have', 'Something else',
+];

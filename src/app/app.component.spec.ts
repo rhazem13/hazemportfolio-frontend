@@ -1,22 +1,83 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { CV, SITES } from './content';
 
 describe('AppComponent', () => {
+  let fixture: ComponentFixture<AppComponent>;
+  let page: HTMLElement;
+
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
+    // jsdom has neither of these, and no WebGL: this is the page as someone without 3D gets it.
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    vi.stubGlobal('IntersectionObserver', class { observe() {} });
+    fixture = TestBed.createComponent(AppComponent);
+    await fixture.whenStable();
+    page = fixture.nativeElement;
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const type = async (selector: string, value: string) => {
+    const box = page.querySelector<HTMLInputElement>(selector)!;
+    box.value = value;
+    box.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+  };
+
+  it('points every in-page link at something that exists', () => {
+    const links = [...page.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    expect(links.length).toBeGreaterThan(5);
+    for (const link of links) expect(page.querySelector(link.getAttribute('href')!), link.textContent!).not.toBeNull();
   });
 
-  it('keeps every navigation link connected to a rendered section', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+  it('keeps the CV and experience one click away in the top bar', () => {
+    expect(page.querySelector(`header nav a[href="${CV}"][download]`)).not.toBeNull();
+    expect(page.querySelector('header nav a[href="#experience"]')).not.toBeNull();
+  });
 
-    const links = compiled.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]');
-    for (const link of links) {
-      const id = link.getAttribute('href');
-      expect(compiled.querySelector(id!), id!).not.toBeNull();
+  it('links a concept site only once it has a public address', async () => {
+    const before = SITES[0].url;
+    try {
+      for (const url of ['', 'https://marsa.example/']) {
+        SITES[0].url = url;
+        const next = TestBed.createComponent(AppComponent);
+        await next.whenStable();
+        expect((next.nativeElement as HTMLElement).querySelector('#marsa a')?.getAttribute('href') ?? '').toBe(url);
+      }
+    } finally {
+      SITES[0].url = before;
     }
+  });
+
+  it('tells the failover story in words when there is no 3D', async () => {
+    const [a, b] = page.querySelectorAll<HTMLButtonElement>('[role="switch"]');
+    a.click();
+    await fixture.whenStable();
+    expect(a.getAttribute('aria-checked')).toBe('false');
+    expect(b.textContent).toContain('12 riding');
+    expect(page.querySelector('.status')!.textContent).toContain('6 visitors moved to engine B');
+
+    b.click();
+    await fixture.whenStable();
+    expect(page.querySelector('.status')!.textContent).toContain('everyone waits by the jar');
+
+    a.click();
+    await fixture.whenStable();
+    expect(page.querySelector('.status')!.textContent).toContain('Engine A is back on');
+  });
+
+  it('writes the visitor’s brief into the email', async () => {
+    await type('#brief-name', 'Koshary & Sons');
+    [...page.querySelectorAll<HTMLLabelElement>('.chip')].find((c) => c.textContent!.trim() === 'Payments')!.querySelector('input')!.click();
+    await fixture.whenStable();
+
+    const link = new URL(page.querySelector<HTMLAnchorElement>('.brief .large')!.href);
+    expect(link.pathname).toBe('h.ragab.dev@gmail.com');
+    expect(link.searchParams.get('subject')).toBe('A project for Koshary & Sons');
+    expect(link.searchParams.get('body')).toContain('- Payments');
+    expect(link.searchParams.get('body')).not.toContain('- Mobile app');
+  });
+
+  it('introduces a software engineer', () => {
+    expect(page.querySelector('h1')!.textContent!.replace(/\s+/g, ' ').trim()).toBe('Hazem Ragab SOFTWARE ENGINEER');
   });
 });
