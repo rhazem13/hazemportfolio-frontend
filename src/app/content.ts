@@ -78,6 +78,24 @@ export const OWN: ConceptSite[] = [{
   url: 'https://rhazem13.github.io/easy-road/',
   code: 'https://github.com/rhazem13/easy-road',
   clipLabel: 'Silent recording of Easy Road: a red sports car follows the coast at sunset, the sky turns to night with an aurora, then rain falls and the tail lamps shine on the wet road.',
+}, {
+  id: 'cairo',
+  name: 'Cairo Through Time',
+  kind: 'A boat trip through the city’s history',
+  hook: 'Fourteen centuries from one small boat.',
+  about: 'You sail the Nile while Cairo changes on the bank, in twelve scenes from a tent in 641 to tonight. Tap a landmark for its story, or slide an old picture over the same place today. The scenes are painted in code, each era has its own tune, and the page lists its sources. It works in Arabic and English, on a phone or a computer.',
+  url: 'https://rhazem13.github.io/cairo-through-time/',
+  code: 'https://github.com/rhazem13/cairo-through-time',
+  clipLabel: 'Silent recording of Cairo Through Time: a boat sails from a tent in 641 past the city walls of 1092, a mosque of 1360 and a palace of 1930 to the towers of today at night.',
+}, {
+  id: 'shafaq',
+  name: 'Shafaq',
+  kind: 'A night drive in the snow',
+  hook: 'One road, no end, all snow.',
+  about: 'You sit behind the wheel at night, with snow in the headlights and an aurora over the forest. The road never ends, so the goal is to get further than last time. The car, the forest and the sky are all made in code, and the engine is a real recording. It is in Arabic, for a computer with a keyboard or a gamepad.',
+  url: 'https://rhazem13.github.io/shafaq/',
+  code: 'https://github.com/rhazem13/shafaq',
+  clipLabel: 'Silent recording of Shafaq: from the driver’s seat, headlights cut through falling snow, a cabin passes, then the view moves outside under a green aurora.',
 }];
 
 export const SERVICES = [
