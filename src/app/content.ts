@@ -15,6 +15,8 @@ export interface ConceptSite {
   about: string;
   /** Public address. Leave empty until the site is online: the page shows no link while it is empty. */
   url: string;
+  /** Public source code, if there is any. */
+  code?: string;
   clipLabel: string;
 }
 
@@ -47,6 +49,18 @@ export const SITES: ConceptSite[] = [
     clipLabel: 'Silent recording of Sadafa: dive gear drops into the sea, then the view sinks down a coral reef to the sand.',
   },
 ];
+
+/** Listed after the shopfronts. It has no shop on the street, so it stays out of SITES, whose order is the street's. */
+export const SIKKA: ConceptSite = {
+  id: 'sikka',
+  name: 'Sikka',
+  kind: 'A public transport map of Cairo',
+  hook: 'Two stations in, one ticket price out.',
+  about: 'Pick where you are and where you are going. Sikka finds the way across the metro, LRT, monorail and rapid bus, with the time, the changes and the fare. The map is drawn from OpenStreetMap data, works offline after the first visit, and speaks Arabic and English. It is my own project, not an official app.',
+  url: 'https://rhazem13.github.io/sekka/',
+  code: 'https://github.com/rhazem13/sekka',
+  clipLabel: 'Silent recording of Sikka: two stations are typed in, the route draws itself across the map of Cairo, and a ticket shows the price and the time.',
+};
 
 export const SERVICES = [
   { title: 'Real-time voice and chat', proof: 'At Intella I build and run the services behind live calls and messages, and design how they reconnect when something drops.' },

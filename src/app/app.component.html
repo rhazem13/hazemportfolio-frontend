@@ -72,6 +72,12 @@
       <p>Concept sites I designed and built to show what a small business website can feel like. Open one and play with it.</p>
     </header>
     @for (site of sites; track site.id) {
+      @if (site === sikka) {
+        <header class="next">
+          <h2>And a map to get around</h2>
+          <p>Not a shop this time. A tool I made for my own city, with real stations, routes and fares.</p>
+        </header>
+      }
       <article class="site" [id]="site.id">
         <div class="words">
           <p class="kind">{{ site.kind }}</p>
@@ -80,6 +86,9 @@
           <p>{{ site.about }}</p>
           @if (site.url) {
             <a class="btn" [href]="site.url" target="_blank" rel="noopener">Open {{ site.name }}</a>
+          }
+          @if (site.code) {
+            <a [href]="site.code" target="_blank" rel="noopener">See the code</a>
           }
         </div>
         <div class="screen">

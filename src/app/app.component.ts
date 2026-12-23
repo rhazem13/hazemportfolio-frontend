@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, signal, viewChildren } from '@angular/core';
-import { CV, EDUCATION, EMAIL, EXPERIENCE, LINKS, NEEDS, PROJECTS, SERVICES, SITES, SKILLS } from './content';
+import { CV, EDUCATION, EMAIL, EXPERIENCE, LINKS, NEEDS, PROJECTS, SERVICES, SIKKA, SITES, SKILLS } from './content';
 import type { StageName } from './world/scene';
 import { World } from './world/world.service';
 
@@ -14,7 +14,8 @@ export class AppComponent {
   readonly email = EMAIL;
   readonly cv = CV;
   readonly links = LINKS;
-  readonly sites = SITES;
+  readonly sikka = SIKKA;
+  readonly sites = [...SITES, SIKKA];
   readonly services = SERVICES;
   readonly projects = PROJECTS;
   readonly experience = EXPERIENCE;

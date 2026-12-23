@@ -48,6 +48,11 @@ describe('AppComponent', () => {
     }
   });
 
+  it('shows Sikka after the shopfronts, with its address and its code', () => {
+    expect([...page.querySelectorAll('.site')].map((s) => s.id)).toEqual([...SITES.map((s) => s.id), 'sikka']);
+    expect([...page.querySelectorAll('#sikka a')].map((a) => a.getAttribute('href'))).toEqual(['https://rhazem13.github.io/sekka/', 'https://github.com/rhazem13/sekka']);
+  });
+
   it('tells the failover story in words when there is no 3D', async () => {
     const [a, b] = page.querySelectorAll<HTMLButtonElement>('[role="switch"]');
     a.click();

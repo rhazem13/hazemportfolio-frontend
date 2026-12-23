@@ -101,6 +101,7 @@ section > header p { font-size: 1.12em; max-width: 34em; }
   & + .site { margin-top: clamp(16px, 2vw, 32px); }
   &:nth-of-type(even) { grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr); .words { order: 2; } }
   &#sukkarova { --paint: #c9ddae; --type: #3b0f1e; --hot: #a50c33; }
+  &#sikka { --paint: #12305e; --type: #fffaf0; --hot: #ffc917; }
   &#sadafa { --paint: #04424f; --type: #f3fffd; --hot: #ffcf4d; }
   .words { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(10px, 1.4vw, 24px); }
   .kind { font-weight: 600; }
@@ -109,6 +110,9 @@ section > header p { font-size: 1.12em; max-width: 34em; }
   .screen { position: relative; border-radius: clamp(10px, 1.3vw, 20px); overflow: hidden; align-self: center; }
   video { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; background: var(--paint); }
 }
+
+
+.sites > .next { margin-top: clamp(64px, 9vw, 130px); }
 
 /* ---------- What I build, and the engine room ---------- */
 .work { background: var(--back); color: var(--mint); padding: clamp(64px, 8vw, 120px) var(--pad) clamp(80px, 10vw, 150px); }
