@@ -50,8 +50,8 @@ export const SITES: ConceptSite[] = [
   },
 ];
 
-/** Listed after the shopfronts. It has no shop on the street, so it stays out of SITES, whose order is the street's. */
-export const SIKKA: ConceptSite = {
+/** Listed after the shopfronts. They have no shop on the street, so they stay out of SITES, whose order is the street's. */
+export const OWN: ConceptSite[] = [{
   id: 'sikka',
   name: 'Sikka',
   kind: 'A public transport map of Cairo',
@@ -60,7 +60,16 @@ export const SIKKA: ConceptSite = {
   url: 'https://rhazem13.github.io/sekka/',
   code: 'https://github.com/rhazem13/sekka',
   clipLabel: 'Silent recording of Sikka: two stations are typed in, the route draws itself across the map of Cairo, and a ticket shows the price and the time.',
-};
+}, {
+  id: 'ra',
+  name: 'Ray of Ra',
+  kind: 'A puzzle game in an Egyptian tomb',
+  hook: 'Turn the mirrors, bend the sun.',
+  about: 'A shaft of sunlight falls into a tomb. You turn bronze mirrors to lead it to every sun disc, past the cobras, until the stone door opens. There are eight levels and an ending in the desert. The tomb, the light, the sounds and the music are all made in code, and it plays in Arabic and English, on a phone or a computer.',
+  url: 'https://rhazem13.github.io/ray-of-ra/',
+  code: 'https://github.com/rhazem13/ray-of-ra',
+  clipLabel: 'Silent recording of Ray of Ra: mirrors turn, the beam reaches the sun discs, the stone door opens, and the sun rises over the pyramids.',
+}];
 
 export const SERVICES = [
   { title: 'Real-time voice and chat', proof: 'At Intella I build and run the services behind live calls and messages, and design how they reconnect when something drops.' },

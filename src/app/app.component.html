@@ -72,10 +72,10 @@
       <p>Concept sites I designed and built to show what a small business website can feel like. Open one and play with it.</p>
     </header>
     @for (site of sites; track site.id) {
-      @if (site === sikka) {
+      @if (site === own[0]) {
         <header class="next">
-          <h2>And a map to get around</h2>
-          <p>Not a shop this time. A tool I made for my own city, with real stations, routes and fares.</p>
+          <h2>And two just for me</h2>
+          <p>Not shops this time: a map of my own city, with real stations, routes and fares, and a game about sunlight.</p>
         </header>
       }
       <article class="site" [id]="site.id">
