@@ -49,7 +49,7 @@ describe('AppComponent', () => {
   });
 
   it('shows my own projects after the shopfronts, each with its address and its code', () => {
-    expect([...page.querySelectorAll('.site')].map((s) => s.id)).toEqual([...SITES.map((s) => s.id), 'sikka', 'ra']);
+    expect([...page.querySelectorAll('.site')].map((s) => s.id)).toEqual([...SITES.map((s) => s.id), 'sikka', 'ra', 'road']);
     for (const s of OWN) expect([...page.querySelectorAll(`#${s.id} a`)].map((a) => a.getAttribute('href'))).toEqual([s.url, s.code]);
   });
 

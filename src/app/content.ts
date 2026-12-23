@@ -69,6 +69,15 @@ export const OWN: ConceptSite[] = [{
   url: 'https://rhazem13.github.io/ray-of-ra/',
   code: 'https://github.com/rhazem13/ray-of-ra',
   clipLabel: 'Silent recording of Ray of Ra: mirrors turn, the beam reaches the sun discs, the stone door opens, and the sun rises over the pyramids.',
+}, {
+  id: 'road',
+  name: 'Easy Road',
+  kind: 'A driving game along the coast',
+  hook: 'Put your music on and drive.',
+  about: 'An endless road between the cliffs and the sea. You pick one of five cars, then change the hour and the weather while you drive: sunset, aurora, night rain, a storm or dawn. The cars are my own designs, and each engine sound comes from a simulation of that engine. The world is all made in code, and it plays in Arabic and English, on a phone or a computer.',
+  url: 'https://rhazem13.github.io/easy-road/',
+  code: 'https://github.com/rhazem13/easy-road',
+  clipLabel: 'Silent recording of Easy Road: a red sports car follows the coast at sunset, the sky turns to night with an aurora, then rain falls and the tail lamps shine on the wet road.',
 }];
 
 export const SERVICES = [
