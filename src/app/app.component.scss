@@ -246,14 +246,8 @@ section > header p { font-size: 1.12em; max-width: 34em; }
   padding: clamp(18px, 2.2vw, 32px); border-radius: clamp(18px, 2.2vw, 34px); background: #ffd9c9;
   & + article { background: #cfe6df; }
   svg { display: block; width: 100%; height: auto; margin-bottom: 20px; overflow: hidden; }
+  img { display: block; width: 100%; height: auto; margin-bottom: 20px; border-radius: 14px; }
   h3 { margin: 6px 0 12px; }
-  .line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 11; stroke-linecap: round; }
-  .coin { fill: var(--amber); stroke: var(--ink); stroke-width: 4; offset-path: path("M52 118C130 20 270 20 348 118"); offset-distance: 25%; animation: give 6s linear infinite;
-    &:nth-of-type(2) { offset-distance: 50%; animation-delay: -2s; }
-    &:nth-of-type(3) { offset-distance: 75%; animation-delay: -4s; }
-  }
-  .peg { fill: #c1103f; }
-  .box { fill: #0b3f6e; } .lid { fill: var(--front); } .slot { fill: var(--ink); }
   .road { fill: none; stroke: #fff; stroke-width: 15; stroke-linejoin: round; }
   .ping { fill: none; stroke: #0f6b55; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: ping 5s ease-out infinite;
     & + .ping { animation-delay: -2.5s; }
@@ -263,7 +257,6 @@ section > header p { font-size: 1.12em; max-width: 34em; }
 @keyframes talk { from { transform: scaleY(0.4); } }
 @keyframes sail { from { transform: rotate(-1.2deg); } to { transform: translateY(2px) rotate(1.2deg); } }
 @keyframes jolt { to { transform: translateY(-2px); } }
-@keyframes give { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @keyframes ping { from { transform: scale(0.15); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
 
 /* The sign bolted over the tools: the list below is today's, not the limit. */
@@ -363,7 +356,7 @@ footer { background: var(--ink); color: #f3dfe6; padding: 24px var(--pad); font-
   .start .stage { height: 440px; min-height: 0; margin: -30px calc(var(--pad) * -1) 16px; mask-image: linear-gradient(#000 86%, transparent); }
   .start .btn { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .claim, .slot > span, .job .wave rect, .job .ship, .job .van, .projects .coin, .projects .ping, .pegboard dd:hover { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .claim, .slot > span, .job .wave rect, .job .ship, .job .van, .projects .ping, .pegboard dd:hover { animation: none; } }
 @media (max-width: 380px) {
   .bar { font-size: 0.8rem; padding: 10px 8px; gap: 6px; a { padding: 0 6px; } .who { padding: 0 8px; font-size: 0.8rem; } }
 }

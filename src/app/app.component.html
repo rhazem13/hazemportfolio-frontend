@@ -233,12 +233,7 @@
       @for (p of projects; track p.title; let i = $index) {
         <article>
           @if (i === 0) {
-            <svg viewBox="0 0 400 170" aria-hidden="true">
-              <path class="line" d="M52 118C130 20 270 20 348 118" />
-              <circle class="coin" r="15" /><circle class="coin" r="15" /><circle class="coin" r="15" />
-              <g class="peg"><path d="M34 158c0-24 8-34 18-34s18 10 18 34z" /><circle cx="52" cy="112" r="14" /></g>
-              <path class="box" d="M306 122h84v36a8 8 0 0 1-8 8h-68a8 8 0 0 1-8-8z" /><path class="lid" d="M300 108h96v16h-96z" /><path class="slot" d="M328 113h40v5h-40z" />
-            </svg>
+            <img src="assets/sites/charity.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Home page of the donations app in Arabic: a yellow donation coupon with amounts to pick, and the newest cases below it.">
           } @else {
             <svg viewBox="0 0 400 170" aria-hidden="true">
               <path class="road" d="M0 128 128 92 206 170M128 92 172 0M128 92l126-10L400 118M254 82 288 0" />

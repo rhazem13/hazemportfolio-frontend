@@ -141,7 +141,7 @@ export const PROJECTS = [
   {
     title: 'Charity Donations',
     type: 'Client project',
-    text: 'The app tracks donations between donors and charities and gives admins a way to manage them. I built the Flask API and the React screens, and added role-based permissions, PayPal and image-based validation for uploaded documents.',
+    text: 'The app tracks donations between donors and charities and gives admins a way to manage them. I built the Flask API and the React screens, and added role-based permissions, PayPal and image-based validation for uploaded documents. In December 2026 I redesigned every screen; the picture shows the new look with sample data.',
     technologies: ['Flask', 'PostgreSQL', 'PayPal', 'React'],
   },
   {
