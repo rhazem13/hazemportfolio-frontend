@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import { CV, OWN, SITES } from './content';
+import { CV, LAUNCHES, OWN, SITES } from './content';
 
 describe('AppComponent', () => {
   let fixture: ComponentFixture<AppComponent>;
@@ -49,8 +49,8 @@ describe('AppComponent', () => {
   });
 
   it('shows my own projects after the shopfronts, each with its address and its code', () => {
-    expect([...page.querySelectorAll('.site')].map((s) => s.id)).toEqual([...SITES.map((s) => s.id), 'sikka', 'ra', 'road', 'cairo', 'shafaq']);
-    for (const s of OWN) expect([...page.querySelectorAll(`#${s.id} a`)].map((a) => a.getAttribute('href'))).toEqual([s.url, s.code]);
+    expect([...page.querySelectorAll('.site')].map((s) => s.id)).toEqual([...SITES.map((s) => s.id), 'bahr', 'suhail', 'sikka', 'ra', 'road', 'cairo', 'shafaq']);
+    for (const s of [...LAUNCHES, ...OWN]) expect([...page.querySelectorAll(`#${s.id} a`)].map((a) => a.getAttribute('href'))).toEqual([s.url, s.code]);
   });
 
   it('tells the failover story in words when there is no 3D', async () => {

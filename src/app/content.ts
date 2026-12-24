@@ -50,6 +50,27 @@ export const SITES: ConceptSite[] = [
   },
 ];
 
+/** Business sites without a shop on the street. They follow SITES, whose order is the street's. */
+export const LAUNCHES: ConceptSite[] = [{
+  id: 'bahr',
+  name: 'Bahr House',
+  kind: 'A seaside house on the North Coast',
+  hook: 'Walk through it before it is built.',
+  about: 'Buyers walk from the living room to the pool, move the sun from morning to night, and change the floors, walls, fabrics and kitchen. Their choices land on the floor plan with a viewing request. The rooms are rendered like photographs, and the light mixes live in the browser. It works in Arabic and English, on a phone or a computer.',
+  url: 'https://rhazem13.github.io/bahr-house/',
+  code: 'https://github.com/rhazem13/bahr-house',
+  clipLabel: 'Silent recording of Bahr House: the sun sets over a seaside living room and the lamps come on, then the view walks through the kitchen to a terrace and its pool at night.',
+}, {
+  id: 'suhail',
+  name: 'Suhail',
+  kind: 'The launch of a mechanical watch',
+  hook: 'Scroll, and it comes apart.',
+  about: 'The hands show your own time. Scroll and every part of the watch floats out, then goes back to its place. Visitors engrave a name on the back, choose the dial, case and strap, look closer with a magnifier, and see the order as it would arrive. It works in Arabic and English, on a phone or a computer.',
+  url: 'https://rhazem13.github.io/suhail/',
+  code: 'https://github.com/rhazem13/suhail',
+  clipLabel: 'Silent recording of Suhail: a blue watch comes apart into its parts and closes again, a name is engraved on its back, then the dial turns green and the case gold.',
+}];
+
 /** Listed after the shopfronts. They have no shop on the street, so they stay out of SITES, whose order is the street's. */
 export const OWN: ConceptSite[] = [{
   id: 'sikka',
@@ -104,7 +125,7 @@ export const SERVICES = [
   { title: 'Payments', proof: 'I automated the checks on receipts that were paid but never settled at DP World, and added PayPal to a client’s donations app.' },
   { title: 'Internal platforms', proof: 'I took ownership of the platform that schedules truck, vessel and container movements at a DP World port.' },
   { title: 'Speed and reliability', proof: 'I traced a production slowdown at Intella and helped cut p99 event-loop lag from about 347 ms to 10 ms.' },
-  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova and Sadafa, just below. All three are live, in Arabic and English.' },
+  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova, Sadafa, Bahr House and Suhail, just below. All five are live, in Arabic and English.' },
 ];
 
 export const PROJECTS = [

@@ -101,6 +101,8 @@ section > header p { font-size: 1.12em; max-width: 34em; }
   & + .site { margin-top: clamp(16px, 2vw, 32px); }
   &:nth-of-type(even) { grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr); .words { order: 2; } }
   &#sukkarova { --paint: #c9ddae; --type: #3b0f1e; --hot: #a50c33; }
+  &#bahr { --paint: #5a3a22; --type: #fff6e6; --hot: #ffcf8a; }
+  &#suhail { --paint: #0f1d44; --type: #fff4dd; --hot: #f5a623; }
   &#sikka { --paint: #12305e; --type: #fffaf0; --hot: #ffc917; }
   &#ra { --paint: #2a1508; --type: #fff3dc; --hot: #ffb84a; }
   &#road { --paint: #3a1836; --type: #fff1d6; --hot: #ff9a5c; }
