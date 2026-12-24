@@ -49,7 +49,7 @@ describe('AppComponent', () => {
   });
 
   it('shows my own projects after the shopfronts, each with its address and its code', () => {
-    expect([...page.querySelectorAll('.site')].map((s) => s.id)).toEqual([...SITES.map((s) => s.id), 'bahr', 'suhail', 'sikka', 'ra', 'road', 'cairo', 'shafaq']);
+    expect([...page.querySelectorAll('.site')].map((s) => s.id)).toEqual([...SITES.map((s) => s.id), 'bahr', 'suhail', 'mazboot', 'sikka', 'ra', 'road', 'cairo', 'shafaq']);
     for (const s of [...LAUNCHES, ...OWN]) expect([...page.querySelectorAll(`#${s.id} a`)].map((a) => a.getAttribute('href'))).toEqual([s.url, s.code]);
   });
 

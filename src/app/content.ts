@@ -69,6 +69,15 @@ export const LAUNCHES: ConceptSite[] = [{
   url: 'https://rhazem13.github.io/suhail/',
   code: 'https://github.com/rhazem13/suhail',
   clipLabel: 'Silent recording of Suhail: a blue watch comes apart into its parts and closes again, a name is engraved on its back, then the dial turns green and the case gold.',
+}, {
+  id: 'mazboot',
+  name: 'Mazboot',
+  kind: 'A café and its menu',
+  hook: 'Go in, and order from the counter.',
+  about: 'The shop opens and closes with the hour. Visitors walk through the door, follow the neon to sweets, hot or cold, and look at any of 18 things up close before adding it. The bill comes out like a receipt, then a coffee cup is lifted and the grounds have drawn the order. The café is imagined, so no order is sent. It works in Arabic and English, on a phone or a computer.',
+  url: 'https://rhazem13.github.io/mazboot/',
+  code: 'https://github.com/rhazem13/mazboot',
+  clipLabel: 'Silent recording of Mazboot: the view walks from the street into a café, a croissant is added to an order, a bill slides up, and a lifted cup shows a croissant drawn in coffee grounds.',
 }];
 
 /** Listed after the shopfronts. They have no shop on the street, so they stay out of SITES, whose order is the street's. */
@@ -125,7 +134,7 @@ export const SERVICES = [
   { title: 'Payments', proof: 'I automated the checks on receipts that were paid but never settled at DP World, and added PayPal to a client’s donations app.' },
   { title: 'Internal platforms', proof: 'I took ownership of the platform that schedules truck, vessel and container movements at a DP World port.' },
   { title: 'Speed and reliability', proof: 'I traced a production slowdown at Intella and helped cut p99 event-loop lag from about 347 ms to 10 ms.' },
-  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova, Sadafa, Bahr House and Suhail, just below. All five are live, in Arabic and English.' },
+  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova, Sadafa, Bahr House, Suhail and Mazboot, just below. All six are live, in Arabic and English.' },
 ];
 
 export const PROJECTS = [
