@@ -90,6 +90,14 @@ export const LAUNCHES: ConceptSite[] = [{
 
 /** Listed after the shopfronts. They have no shop on the street, so they stay out of SITES, whose order is the street's. */
 export const OWN: ConceptSite[] = [{
+  id: 'befriends',
+  name: 'BeFriends',
+  kind: 'A social network for neighbours',
+  hook: 'Get to know the people next door.',
+  about: 'Members post photos and polls, join groups, and go to plans nearby such as a morning run or a chess night. Friends message each other live, and every plan has its own chat. The people in the demo are invented and answer by themselves, and what you write stays in your browser. I first made it at university and rebuilt it from scratch in 2026. It works in Arabic and English, on a phone or a computer.',
+  url: 'https://befriends-app.pages.dev/',
+  clipLabel: 'Silent recording of BeFriends: neighbours look out of arched windows, the feed scrolls past a cake and old Cairo, plans and groups open, then a friend reads a message, types and answers.',
+}, {
   id: 'sikka',
   name: 'Sikka',
   kind: 'A public transport map of Cairo',
