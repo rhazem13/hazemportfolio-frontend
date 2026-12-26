@@ -94,6 +94,14 @@ export const LAUNCHES: ConceptSite[] = [{
   about: 'The office imports orders from Excel, catches repeats and mistakes, then runs attendance, payroll, cash, vehicles and expiring documents. Each driver sees their shift and payslip on the phone, and the owner sees what each driver really earns. Every company’s data stays apart. The companies are invented and the demo needs no account. It works in Arabic and English, on a phone or a computer.',
   url: 'https://rhazem13.github.io/daffa/',
   clipLabel: 'Silent recording of Daffa: a day’s numbers and drivers, an order file is checked, a payslip opens line by line, drivers appear on a map, and the driver app shows a shift, pay and requests.',
+}, {
+  id: 'naqaa',
+  name: 'NAQAA',
+  kind: 'A fertilizer shop, its dashboard and its app',
+  hook: 'Pick a bag by where you plant.',
+  about: 'Shoppers choose for a field, a garden or pots, order with cash or card, and follow the delivery. The owner sees sales, stock and messages, and picks each product’s colour with a live preview. A phone app shares the same account and orders. I first built it in 2022 and redesigned it in 2026. The orders and customers in the demo are invented, and nothing you do leaves your browser. The shop works in Arabic and English, on a phone or a computer.',
+  url: 'https://naqaa-soil.pages.dev/',
+  clipLabel: 'Silent recording of NAQAA: a plant with bare roots, a wall of colourful fertilizer bags, a bag goes into the cart, the dashboard changes a product’s colour, then the phone app scrolls.',
 }];
 
 /** Listed after the shopfronts. They have no shop on the street, so they stay out of SITES, whose order is the street's. */
