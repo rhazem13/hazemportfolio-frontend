@@ -102,6 +102,14 @@ export const LAUNCHES: ConceptSite[] = [{
   about: 'Shoppers choose for a field, a garden or pots, order with cash or card, and follow the delivery. The owner sees sales, stock and messages, and picks each product’s colour with a live preview. A phone app shares the same account and orders. I first built it in 2022 and redesigned it in 2026. The orders and customers in the demo are invented, and nothing you do leaves your browser. The shop works in Arabic and English, on a phone or a computer.',
   url: 'https://naqaa-soil.pages.dev/',
   clipLabel: 'Silent recording of NAQAA: a plant with bare roots, a wall of colourful fertilizer bags, a bag goes into the cart, the dashboard changes a product’s colour, then the phone app scrolls.',
+}, {
+  id: 'escanor',
+  name: 'Escanor',
+  kind: 'A menswear shop and its dashboard',
+  hook: 'Add the whole look at once.',
+  about: 'Shoppers search and filter 51 pieces, pick jacket and trouser sizes separately, check out as a guest or with an account, and follow the order. The owner sees sales and changes orders, products, photos, prices and stock. Two people can never buy the same last piece. I first built it at university and rebuilt it from scratch in 2026. The orders are invented and no payment is taken, so feel free to try the owner’s side. It works in Arabic and English, on a phone or a computer.',
+  url: 'https://escanor.h-ragab-dev.workers.dev/',
+  clipLabel: 'Silent recording of Escanor: a man in a dark pinstripe suit, a full outfit with its pieces listed beside it, a suit goes into the bag, coats scroll past, then the owner’s sales chart and the shop in Arabic.',
 }];
 
 /** Listed after the shopfronts. They have no shop on the street, so they stay out of SITES, whose order is the street's. */
