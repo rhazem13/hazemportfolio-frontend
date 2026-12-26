@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import { CV, LAUNCHES, OWN, SITES } from './content';
+import { CV, LAUNCHES, MORE, OWN, SITES, TOP } from './content';
 
 describe('AppComponent', () => {
   let fixture: ComponentFixture<AppComponent>;
@@ -34,23 +34,26 @@ describe('AppComponent', () => {
     expect(page.querySelector('header nav a[href="#experience"]')).not.toBeNull();
   });
 
-  it('links a concept site only once it has a public address', async () => {
-    const before = SITES[0].url;
-    try {
-      for (const url of ['', 'https://marsa.example/']) {
-        SITES[0].url = url;
-        const next = TestBed.createComponent(AppComponent);
-        await next.whenStable();
-        expect((next.nativeElement as HTMLElement).querySelector('#marsa a')?.getAttribute('href') ?? '').toBe(url);
-      }
-    } finally {
-      SITES[0].url = before;
-    }
+  it('shows every project exactly once', () => {
+    const ids = [...page.querySelectorAll('.top .site, .shelf .site')].map((s) => s.id);
+    expect(ids).toEqual([...TOP, ...MORE].map((p) => p.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const s of [...SITES, ...LAUNCHES, ...OWN]) expect(page.querySelector(`#${s.id} a`)!.getAttribute('href')).toBe(s.url);
   });
 
-  it('shows my own projects after the shopfronts, each with its address and its code', () => {
-    expect([...page.querySelectorAll('.site')].map((s) => s.id)).toEqual([...SITES.map((s) => s.id), 'bahr', 'suhail', 'mazboot', 'sems', 'daffa', 'naqaa', 'escanor', 'befriends', 'sikka', 'ra', 'road', 'cairo', 'shafaq']);
-    for (const s of [...LAUNCHES, ...OWN]) expect([...page.querySelectorAll(`#${s.id} a`)].map((a) => a.getAttribute('href'))).toEqual([s.url, s.code].filter(Boolean));
+  it('opens a project’s window from its card and from a link to it', async () => {
+    const sheet = page.querySelector('dialog')!;
+    sheet.showModal = () => sheet.setAttribute('open', '');
+    page.querySelector<HTMLAnchorElement>('#naqaa a')!.click();
+    await fixture.whenStable();
+    expect(location.hash).toBe('#naqaa');
+    expect(sheet.querySelector('h3')!.textContent).toBe('NAQAA');
+    location.hash = '#sems';
+    await new Promise((r) => setTimeout(r, 20));
+    await fixture.whenStable();
+    expect(sheet.querySelector('h3')!.textContent).toBe('SEMS');
+    expect(sheet.querySelector('a')!.getAttribute('href')).toBe('https://sems.vercel.app/');
+    history.replaceState(null, '', '/');
   });
 
   it('tells the failover story in words when there is no 3D', async () => {

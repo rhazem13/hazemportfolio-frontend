@@ -174,7 +174,7 @@ export const SERVICES = [
   { title: 'Payments', proof: 'I automated the checks on receipts that were paid but never settled at DP World, and added PayPal to a client’s donations app.' },
   { title: 'Internal platforms', proof: 'I took ownership of the platform that schedules truck, vessel and container movements at a DP World port.' },
   { title: 'Speed and reliability', proof: 'I traced a production slowdown at Intella and helped cut p99 event-loop lag from about 347 ms to 10 ms.' },
-  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova, Sadafa, Bahr House, Suhail, Mazboot, SEMS and Daffa, just below. All eight are live, in Arabic and English.' },
+  { title: 'Websites and online shops', proof: 'Escanor, Daffa, Suhail and SEMS are four of them. You can open each one and try it, in Arabic or English.' },
 ];
 
 export const PROJECTS = [
@@ -267,4 +267,47 @@ export const EDUCATION = [
 export const NEEDS = [
   'Web app', 'Mobile app', 'Interactive website', 'Online shop', 'Backend and APIs', 'Real-time voice or chat', 'Payments',
   'Dashboard or admin panel', 'Booking or scheduling', 'AI features', 'Integrations and automation', 'Fix or speed up what I have', 'Something else',
+];
+
+/** A project as the page shows it: a card, and a window with the rest. */
+export interface Project {
+  id: string;
+  name: string;
+  kind: string;
+  hook?: string;
+  about: string;
+  url?: string;
+  code?: string;
+  clipLabel?: string;
+  /** Picture for projects without a recording. */
+  picture?: string;
+  alt?: string;
+  technologies?: string[];
+}
+
+/** The four a client sees first, strongest first, each with the one thing to know about it. `from` is the second its recording starts at. */
+export const FEATURED: { id: string; brief: string; from?: number }[] = [
+  { id: 'escanor', brief: 'A full online shop: search, sizes, checkout and order tracking, with a dashboard for the owner.' },
+  { id: 'daffa', brief: 'Runs a delivery company’s orders, attendance, payroll and cash, and gives each driver a phone app.', from: 13.6 },
+  { id: 'suhail', brief: 'A watch you can take apart by scrolling, engrave with a name and order in your own colours.', from: 7 },
+  { id: 'sems', brief: 'Sign-up, workshop seats, badge scanning at the door and certificates for a three-day conference.' },
+];
+
+const EVERY: Project[] = [...SITES, ...LAUNCHES, ...OWN];
+const byId = (id: string): Project => EVERY.find((p) => p.id === id)!;
+
+export const TOP = FEATURED.map((f) => ({ ...byId(f.id), brief: f.brief, clip: `assets/sites/${f.id}.mp4${f.from ? `#t=${f.from}` : ''}` }));
+
+/** Everything else, strongest first: products and client work, then showpieces, then games. */
+export const MORE: Project[] = [
+  ...['naqaa', 'befriends', 'bahr'].map(byId),
+  {
+    id: 'siraj', name: 'Siraj Al-Talib', kind: 'Client project: an app for teachers',
+    about: 'A teacher keeps grades, attendance and behaviour for every class on the phone, with no internet needed. Students come in from an Excel file, reports go out as Excel or PDF, and parents get a WhatsApp message. There is a wheel that picks a student, an honour board and certificates to print. I built it in Flutter for a client; the students in the picture are examples.',
+    picture: 'assets/sites/siraj.webp', alt: 'Three phone screens of the app in Arabic: subjects, class tasks and test marks.', technologies: ['Flutter', 'Dart', 'Offline storage', 'Excel', 'PDF'],
+  },
+  byId('mazboot'),
+  { id: 'charity', name: PROJECTS[0].title, kind: 'Client project: a donations app', about: PROJECTS[0].text, picture: 'assets/sites/charity.webp', alt: 'Home page of the donations app in Arabic: amounts to pick above a shelf with a school bag, medicine, a sewing machine and food.', technologies: PROJECTS[0].technologies },
+  ...['sukkarova', 'sikka', 'marsa', 'sadafa', 'cairo', 'ra', 'road', 'shafaq'].map(byId),
+  { id: 'memory-mate', name: PROJECTS[1].title, kind: 'A university project', about: PROJECTS[1].text, technologies: PROJECTS[1].technologies },
 ];

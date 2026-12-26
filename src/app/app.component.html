@@ -3,9 +3,9 @@
 <header class="bar">
   <a class="who" href="#top">Hazem Ragab</a>
   <nav aria-label="Main">
+    <a href="#sites">Projects</a>
     <a class="wide" href="#work">What I build</a>
-    <a class="wide" href="#sites">Websites</a>
-    <a href="#experience">Experience</a>
+    <a class="wide" href="#experience">Experience</a>
     <a [href]="cv" download>CV</a>
     <a class="go" href="#start">Start a project</a>
   </nav>
@@ -34,7 +34,7 @@
     <div class="intro">
       <p>I build backend systems, real-time voice and chat, payments and internal platforms, and the websites people see in front of them. I work from Cairo.</p>
       <div class="row">
-        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn solid" href="#sites">See my work</a>
         <a class="btn" href="#start">Start a project</a>
       </div>
     </div>
@@ -54,6 +54,96 @@
     </div>
   </section>
 
+  <section id="sites" class="sites" aria-labelledby="sites-title">
+    <header>
+      <h2 id="sites-title">Projects you can open</h2>
+      <p>I designed and built these from start to finish. The businesses in them are invented, so click anything.</p>
+    </header>
+    <div class="top">
+      @for (p of top; track p.id) {
+        <article class="site" [id]="p.id">
+          <div class="screen">
+            <video #clip [id]="'clip-' + p.id" muted loop playsinline preload="none" width="1120" height="700"
+              [poster]="'assets/sites/' + p.id + '.webp'" [attr.aria-label]="p.clipLabel" (click)="toggleClip(clip)">
+              <source [src]="p.clip" type="video/mp4">
+            </video>
+          </div>
+          <div class="words">
+            <p class="kind">{{ p.kind }}</p>
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.brief }}</p>
+            <div class="row">
+              <a class="btn" [href]="p.url" target="_blank" rel="noopener">Open {{ p.name }}</a>
+              <button class="more js" type="button" (click)="open(p.id)" [attr.aria-label]="'Read more about ' + p.name">Read more</button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <h2 id="projects">More projects</h2>
+    <ul class="shelf">
+      @for (p of more; track p.id) {
+        <li [id]="p.id" class="site">
+          <a [href]="p.url || '#' + p.id" (click)="openFromCard($event, p.id)">
+            @if (p.id === 'memory-mate') {
+              <svg viewBox="0 0 400 170" aria-hidden="true">
+              <path class="road" d="M0 128 128 92 206 170M128 92 172 0M128 92l126-10L400 118M254 82 288 0" />
+              <circle class="ping" cx="200" cy="96" r="70" /><circle class="ping" cx="200" cy="96" r="70" />
+              <g class="pin near"><path d="M116 84c-16-20-20-26-20-34a20 20 0 0 1 40 0c0 8-4 14-20 34z" /><circle cx="116" cy="50" r="7" /></g>
+              <g class="pin near"><path d="M286 130c-16-20-20-26-20-34a20 20 0 0 1 40 0c0 8-4 14-20 34z" /><circle cx="286" cy="96" r="7" /></g>
+              <g class="pin me"><path d="M200 118c-20-25-25-33-25-43a25 25 0 0 1 50 0c0 10-5 18-25 43z" /><circle cx="200" cy="75" r="9" /></g>
+            </svg>
+            } @else {
+              <img [src]="'assets/sites/small/' + p.id + '.webp'" width="640" height="400" loading="lazy" decoding="async" alt="">
+            }
+            <span class="label"><strong>{{ p.name }}</strong> <span>{{ p.kind }}</span></span>
+          </a>
+        </li>
+      }
+      <li class="ask"><a href="#start"><strong>Need something like these?</strong> <span>Start a project</span></a></li>
+    </ul>
+  </section>
+
+  <dialog #sheet class="sheet" aria-labelledby="sheet-title" (close)="closed()" (click)="$event.target === sheet && sheet.close()">
+    @if (shown(); as p) {
+      <article class="site" [attr.data-id]="p.id">
+        <button class="close" type="button" (click)="sheet.close()" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+        </button>
+        <div class="screen">
+          @if (p.clipLabel) {
+            <video [src]="'assets/sites/' + p.id + '.mp4'" [poster]="'assets/sites/' + p.id + '.webp'" [autoplay]="moves" [muted]="true"
+              controls loop playsinline width="1120" height="700" [attr.aria-label]="p.clipLabel"></video>
+          } @else if (p.picture) {
+            <img [src]="p.picture" width="1280" height="800" [alt]="p.alt">
+          } @else {
+            <svg viewBox="0 0 400 170" aria-hidden="true">
+              <path class="road" d="M0 128 128 92 206 170M128 92 172 0M128 92l126-10L400 118M254 82 288 0" />
+              <circle class="ping" cx="200" cy="96" r="70" /><circle class="ping" cx="200" cy="96" r="70" />
+              <g class="pin near"><path d="M116 84c-16-20-20-26-20-34a20 20 0 0 1 40 0c0 8-4 14-20 34z" /><circle cx="116" cy="50" r="7" /></g>
+              <g class="pin near"><path d="M286 130c-16-20-20-26-20-34a20 20 0 0 1 40 0c0 8-4 14-20 34z" /><circle cx="286" cy="96" r="7" /></g>
+              <g class="pin me"><path d="M200 118c-20-25-25-33-25-43a25 25 0 0 1 50 0c0 10-5 18-25 43z" /><circle cx="200" cy="75" r="9" /></g>
+            </svg>
+          }
+        </div>
+        <div class="words">
+          <p class="kind">{{ p.kind }}</p>
+          <h3 id="sheet-title">{{ p.name }}</h3>
+          @if (p.hook) { <p class="hook">{{ p.hook }}</p> }
+          <p>{{ p.about }}</p>
+          @if (p.technologies) {
+            <ul class="tags" aria-label="Technologies used">@for (t of p.technologies; track t) { <li>{{ t }}</li> }</ul>
+          }
+          <div class="row">
+            @if (p.url) { <a class="btn" [href]="p.url" target="_blank" rel="noopener">Open {{ p.name }}</a> }
+            @if (p.code) { <a class="more" [href]="p.code" target="_blank" rel="noopener">See the code</a> }
+          </div>
+        </div>
+      </article>
+    }
+  </dialog>
+
   <section id="work" class="work" aria-labelledby="work-title">
     <header>
       <h2 id="work-title">What I build</h2>
@@ -64,42 +154,6 @@
         <li><h3>{{ service.title }}</h3><p>{{ service.proof }}</p></li>
       }
     </ul>
-  </section>
-
-  <section id="sites" class="sites" aria-labelledby="sites-title">
-    <header>
-      <h2 id="sites-title">Six sites, open for a look</h2>
-      <p>Concept sites I designed and built to show what a business website can feel like. Open one and play with it.</p>
-    </header>
-    @for (site of sites; track site.id) {
-      @if (site === own[0]) {
-        <header class="next">
-          <h2>And six just for me</h2>
-          <p>Not shops this time: a social network for neighbours, a map of my own city, with real stations, routes and fares, a game about sunlight, and a long drive by the sea.</p>
-        </header>
-      }
-      <article class="site" [id]="site.id">
-        <div class="words">
-          <p class="kind">{{ site.kind }}</p>
-          <h3>{{ site.name }}</h3>
-          <p class="hook">{{ site.hook }}</p>
-          <p>{{ site.about }}</p>
-          @if (site.url) {
-            <a class="btn" [href]="site.url" target="_blank" rel="noopener">Open {{ site.name }}</a>
-          }
-          @if (site.code) {
-            <a [href]="site.code" target="_blank" rel="noopener">See the code</a>
-          }
-        </div>
-        <div class="screen">
-          <video #clip [id]="'clip-' + site.id" muted loop playsinline preload="none" width="1120" height="700"
-            [poster]="'assets/sites/' + site.id + '.webp'" [attr.aria-label]="site.clipLabel"
-            (click)="toggleClip(clip)">
-            <source [src]="'assets/sites/' + site.id + '.mp4'" type="video/mp4">
-          </video>
-        </div>
-      </article>
-    }
   </section>
 
   <section id="engine-room" class="engine-room" aria-labelledby="engine-title">
@@ -208,15 +262,15 @@
           </div>
           <div class="job-body">
             <p class="summary">{{ job.summary }}</p>
-            @let shown = job.achievements.length > 3 ? 2 : 3;
+            @let few = 1;
             <ul class="points">
-              @for (a of job.achievements.slice(0, shown); track a) { <li>{{ a }}</li> }
+              @for (a of job.achievements.slice(0, few); track a) { <li>{{ a }}</li> }
             </ul>
-            @if (job.achievements.length > shown) {
+            @if (job.achievements.length > few) {
               <details>
-                <summary>{{ job.achievements.length - shown }} more from {{ job.company }}</summary>
+                <summary>{{ job.achievements.length - few }} more from {{ job.company }}</summary>
                 <ul class="points">
-                  @for (a of job.achievements.slice(shown); track a) { <li>{{ a }}</li> }
+                  @for (a of job.achievements.slice(few); track a) { <li>{{ a }}</li> }
                 </ul>
               </details>
             }
@@ -224,31 +278,6 @@
               @for (t of job.technologies; track t) { <li>{{ t }}</li> }
             </ul>
           </div>
-        </article>
-      }
-    </div>
-
-    <h2 id="projects">Earlier projects</h2>
-    <div class="pair projects">
-      @for (p of projects; track p.title; let i = $index) {
-        <article>
-          @if (i === 0) {
-            <img src="assets/sites/charity.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Home page of the donations app in Arabic: amounts to pick above a shelf with a school bag, medicine, a sewing machine and food.">
-          } @else {
-            <svg viewBox="0 0 400 170" aria-hidden="true">
-              <path class="road" d="M0 128 128 92 206 170M128 92 172 0M128 92l126-10L400 118M254 82 288 0" />
-              <circle class="ping" cx="200" cy="96" r="70" /><circle class="ping" cx="200" cy="96" r="70" />
-              <g class="pin near"><path d="M116 84c-16-20-20-26-20-34a20 20 0 0 1 40 0c0 8-4 14-20 34z" /><circle cx="116" cy="50" r="7" /></g>
-              <g class="pin near"><path d="M286 130c-16-20-20-26-20-34a20 20 0 0 1 40 0c0 8-4 14-20 34z" /><circle cx="286" cy="96" r="7" /></g>
-              <g class="pin me"><path d="M200 118c-20-25-25-33-25-43a25 25 0 0 1 50 0c0 10-5 18-25 43z" /><circle cx="200" cy="75" r="9" /></g>
-            </svg>
-          }
-          <p class="role">{{ p.type }}</p>
-          <h3>{{ p.title }}</h3>
-          <p>{{ p.text }}</p>
-          <ul class="tags" aria-label="Technologies used">
-            @for (t of p.technologies; track t) { <li>{{ t }}</li> }
-          </ul>
         </article>
       }
     </div>
