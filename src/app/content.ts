@@ -78,6 +78,14 @@ export const LAUNCHES: ConceptSite[] = [{
   url: 'https://rhazem13.github.io/mazboot/',
   code: 'https://github.com/rhazem13/mazboot',
   clipLabel: 'Silent recording of Mazboot: the view walks from the street into a café, a croissant is added to an order, a bill slides up, and a lifted cup shows a croissant drawn in coffee grounds.',
+}, {
+  id: 'sems',
+  name: 'SEMS',
+  kind: 'A conference for ambulance crews, Riyadh',
+  hook: 'From sign-up to certificate.',
+  about: 'Visitors browse three days of talks, book a workshop seat and get a badge with a code. At the door a phone camera reads the badge, and the organiser watches arrivals and moves sessions without clashes. When the event ends, each certificate counts the hours really attended. The conference and its people are invented, so feel free to try the organiser’s side. It works in Arabic and English, on a phone or a computer.',
+  url: 'https://sems.vercel.app/',
+  clipLabel: 'Silent recording of SEMS: Riyadh at sunset, three days of talks scroll by, a visitor registers and gets a badge, the door welcomes them and the organiser’s page counts the arrivals.',
 }];
 
 /** Listed after the shopfronts. They have no shop on the street, so they stay out of SITES, whose order is the street's. */
@@ -134,7 +142,7 @@ export const SERVICES = [
   { title: 'Payments', proof: 'I automated the checks on receipts that were paid but never settled at DP World, and added PayPal to a client’s donations app.' },
   { title: 'Internal platforms', proof: 'I took ownership of the platform that schedules truck, vessel and container movements at a DP World port.' },
   { title: 'Speed and reliability', proof: 'I traced a production slowdown at Intella and helped cut p99 event-loop lag from about 347 ms to 10 ms.' },
-  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova, Sadafa, Bahr House, Suhail and Mazboot, just below. All six are live, in Arabic and English.' },
+  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova, Sadafa, Bahr House, Suhail, Mazboot and SEMS, just below. All seven are live, in Arabic and English.' },
 ];
 
 export const PROJECTS = [
