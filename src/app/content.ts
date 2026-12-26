@@ -86,6 +86,14 @@ export const LAUNCHES: ConceptSite[] = [{
   about: 'Visitors browse three days of talks, book a workshop seat and get a badge with a code. At the door a phone camera reads the badge, and the organiser watches arrivals and moves sessions without clashes. When the event ends, each certificate counts the hours really attended. The conference and its people are invented, so feel free to try the organiser’s side. It works in Arabic and English, on a phone or a computer.',
   url: 'https://sems.vercel.app/',
   clipLabel: 'Silent recording of SEMS: Riyadh at sunset, three days of talks scroll by, a visitor registers and gets a badge, the door welcomes them and the organiser’s page counts the arrivals.',
+}, {
+  id: 'daffa',
+  name: 'Daffa',
+  kind: 'A system for delivery companies, with an app for drivers',
+  hook: 'From the order file to the driver’s pay.',
+  about: 'The office imports orders from Excel, catches repeats and mistakes, then runs attendance, payroll, cash, vehicles and expiring documents. Each driver sees their shift and payslip on the phone, and the owner sees what each driver really earns. Every company’s data stays apart. The companies are invented and the demo needs no account. It works in Arabic and English, on a phone or a computer.',
+  url: 'https://rhazem13.github.io/daffa/',
+  clipLabel: 'Silent recording of Daffa: a day’s numbers and drivers, an order file is checked, a payslip opens line by line, drivers appear on a map, and the driver app shows a shift, pay and requests.',
 }];
 
 /** Listed after the shopfronts. They have no shop on the street, so they stay out of SITES, whose order is the street's. */
@@ -150,7 +158,7 @@ export const SERVICES = [
   { title: 'Payments', proof: 'I automated the checks on receipts that were paid but never settled at DP World, and added PayPal to a client’s donations app.' },
   { title: 'Internal platforms', proof: 'I took ownership of the platform that schedules truck, vessel and container movements at a DP World port.' },
   { title: 'Speed and reliability', proof: 'I traced a production slowdown at Intella and helped cut p99 event-loop lag from about 347 ms to 10 ms.' },
-  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova, Sadafa, Bahr House, Suhail, Mazboot and SEMS, just below. All seven are live, in Arabic and English.' },
+  { title: 'Interactive websites', proof: 'Marsa Shams, Sukkarova, Sadafa, Bahr House, Suhail, Mazboot, SEMS and Daffa, just below. All eight are live, in Arabic and English.' },
 ];
 
 export const PROJECTS = [
