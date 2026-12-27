@@ -367,7 +367,7 @@ footer { background: var(--ink); color: #f3dfe6; padding: 24px var(--pad); font-
   .bar { padding: 10px 12px; font-size: 0.92rem;
     .wide { display: none; }
     a { padding: 0 8px; }
-    .who { padding: 0 11px; font-size: 0.92rem; font-stretch: 66%; min-height: 50px; }
+    .who { padding: 0 11px; font-size: 0.92rem; font-stretch: 74%; letter-spacing: 0.02em; min-height: 50px; }
     nav { padding: 3px; }
   }
   section > header, .services li, .trial, .job, .pegboard, .diplomas, .start { grid-template-columns: minmax(0, 1fr); }
