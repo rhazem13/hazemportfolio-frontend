@@ -53,6 +53,12 @@ describe('AppComponent', () => {
     await fixture.whenStable();
     expect(sheet.querySelector('h3')!.textContent).toBe('SEMS');
     expect(sheet.querySelector('a')!.getAttribute('href')).toBe('https://sems.vercel.app/');
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    let cancelled = true;
+    const last = (e: Event) => { cancelled = e.defaultPrevented; e.preventDefault(); };
+    addEventListener('click', last, { once: true });
+    sheet.querySelector('a')!.dispatchEvent(click);
+    expect(cancelled).toBe(false);
     history.replaceState(null, '', '/');
   });
 

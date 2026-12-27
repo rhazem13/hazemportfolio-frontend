@@ -105,7 +105,7 @@
     </ul>
   </section>
 
-  <dialog #sheet class="sheet" aria-labelledby="sheet-title" (close)="closed()" (click)="$event.target === sheet && sheet.close()">
+  <dialog #sheet class="sheet" aria-labelledby="sheet-title" (close)="closed()" (click)="closeFromOutside($event)">
     @if (shown(); as p) {
       <article class="site" [attr.data-id]="p.id">
         <button class="close" type="button" (click)="sheet.close()" aria-label="Close">

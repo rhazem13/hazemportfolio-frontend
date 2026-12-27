@@ -62,6 +62,12 @@ export class AppComponent {
     });
   }
 
+  /** A click on the dark area closes the window. Must return nothing: Angular cancels a click whose handler returns false, and the links inside would die. */
+  closeFromOutside(event: MouseEvent): void {
+    const sheet = this.sheet().nativeElement;
+    if (event.target === sheet) sheet.close();
+  }
+
   /** A plain click opens the window. With Ctrl, Shift or the middle button the link still opens the site itself. */
   openFromCard(event: MouseEvent, id: string): void {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
