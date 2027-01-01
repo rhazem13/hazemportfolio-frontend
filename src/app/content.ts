@@ -103,6 +103,15 @@ export const LAUNCHES: ConceptSite[] = [{
   url: 'https://naqaa-soil.pages.dev/',
   clipLabel: 'Silent recording of NAQAA: a plant with bare roots, a wall of colourful fertilizer bags, a bag goes into the cart, the dashboard changes a product’s colour, then the phone app scrolls.',
 }, {
+  id: 'younes',
+  name: 'Dr. Younes Hazem',
+  kind: 'A doctor’s website with a control panel',
+  hook: 'Write an article, and it is on the site.',
+  about: 'Patients read about the doctor, the services and short medical articles, then ask for an appointment. From the control panel the doctor writes articles, changes photos and texts, and reads the requests. You can try the panel without an account, and what you change stays in your browser. This is my own demo: the doctor is fictional and the photos are AI-generated. It is in Arabic, on a phone or a computer.',
+  url: 'https://rhazem13.github.io/younes-hazem/',
+  code: 'https://github.com/rhazem13/younes-hazem',
+  clipLabel: 'Silent recording of Dr. Younes Hazem’s site: the home page scrolls, an article is written in the control panel and appears in the blog, a photo is changed, and a booking made on a phone reaches the doctor.',
+}, {
   id: 'escanor',
   name: 'Escanor',
   kind: 'A menswear shop and its dashboard',
@@ -300,7 +309,7 @@ export const TOP = FEATURED.map((f) => ({ ...byId(f.id), brief: f.brief, clip: `
 
 /** Everything else, strongest first: products and client work, then showpieces, then games. */
 export const MORE: Project[] = [
-  ...['naqaa', 'befriends', 'bahr'].map(byId),
+  ...['naqaa', 'younes', 'befriends', 'bahr'].map(byId),
   {
     id: 'siraj', name: 'Siraj Al-Talib', kind: 'Client project: an app for teachers',
     about: 'A teacher keeps grades, attendance and behaviour for every class on the phone, with no internet needed. Students come in from an Excel file, reports go out as Excel or PDF, and parents get a WhatsApp message. There is a wheel that picks a student, an honour board and certificates to print. I built it in Flutter for a client; the students in the picture are examples.',
